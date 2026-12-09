@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-scheme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SHARMATRACK — Timed Construction</title>
+<meta name="theme-color" content="#0058a3">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="app-icon-192.png">
+<link rel="apple-touch-icon" href="app-icon-192.png">
+<style>
+:root{--blue:#0058a3;--navy:#004585;--band:#264387;--ink:#12283f;--mut:#55708c;--line:#d7e1ec;--card:#ffffff;--bg:#f2f6fa;--chip:#eef4fa;--ok:#1c7c3c;--okbg:#e2f4e7}
+html[data-scheme="dark"]{--ink:#e8f0f8;--mut:#9db4cc;--line:#2c4258;--card:#16283c;--bg:#0d1a29;--chip:#1d324a;--okbg:#173d27}
+*{box-sizing:border-box}
+body{margin:0;font:400 18px/1.45 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+a{color:var(--blue)}
+.topbar{background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px;position:sticky;top:0;z-index:5}
+.topbar img{height:38px;width:auto;display:block;background:#fff;border-radius:8px;padding:3px 6px}
+.topbar .tb-name{font-weight:900;font-size:20px;letter-spacing:.02em}
+.topbar .tb-sub{font-size:16px;color:#cfe0f2;font-weight:600}
+.topbar .sp{flex:1}
+.scheme-btn{border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;min-height:44px;padding:6px 16px;font:700 17px inherit;cursor:pointer}
+.wrap{max-width:860px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:30px;line-height:1.15;margin:4px 0 2px;font-weight:900}
+h2{font-size:23px;font-weight:900;color:var(--navy);margin:26px 0 10px}
+html[data-scheme="dark"] h2{color:#9cc3ea}
+.city{font-size:19px;color:var(--mut);font-weight:600;margin-bottom:8px}
+.backlink{display:inline-block;font-weight:800;font-size:18px;margin:6px 0 10px;text-decoration:none}
+.hero-logos{display:flex;align-items:center;gap:14px;margin:8px 0 12px}
+.hero-logos .co{height:52px;width:auto}
+.hero-logos .st{height:44px;width:auto;margin-left:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+a.jobcard{display:block;text-decoration:none;color:var(--ink)}
+a.jobcard .a{font-size:24px;font-weight:900;color:var(--navy)}
+html[data-scheme="dark"] a.jobcard .a{color:#9cc3ea}
+a.jobcard .b{color:var(--mut);font-weight:600;margin-top:2px}
+a.jobcard .c{margin-top:8px;font-weight:600}
+.hp-facts{margin:0}
+.hp-facts .row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.hp-facts .row:last-child{border-bottom:0}
+.hp-facts dt{font-weight:700;color:var(--mut);flex:0 0 38%}
+.hp-facts dd{margin:0;font-weight:700;text-align:right}
+.pole-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pole{display:flex;align-items:center;gap:10px;background:var(--chip);border:2px solid var(--line);border-radius:14px;min-height:60px;padding:10px 12px;cursor:pointer;font:inherit;text-align:left;color:var(--ink);width:100%}
+.pole .box{flex:0 0 auto;width:30px;height:30px;border-radius:8px;border:3px solid var(--blue);display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:19px;background:transparent}
+.pole.done{background:var(--okbg);border-color:var(--ok)}
+.pole.done .box{background:var(--ok);border-color:var(--ok)}
+.pole .pl{font-weight:900;font-size:19px}
+.pole .note{display:block;font-size:14.5px;font-weight:700;color:var(--mut);line-height:1.25}
+.count{font-weight:800;color:var(--mut);margin:4px 0 10px}
+.photos{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:640px){.photos{grid-template-columns:1fr 1fr}}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+figure img{width:100%;height:auto;display:block}
+figcaption{padding:12px 14px;font-weight:700}
+figcaption .d{display:block;color:var(--mut);font-weight:600;font-size:16px;margin-top:2px}
+.refmap img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line)}
+.foot{text-align:center;color:var(--mut);margin-top:34px;font-weight:700}
+.foot .brand{font-size:21px;font-weight:900;color:var(--navy);letter-spacing:.04em}
+html[data-scheme="dark"] .foot .brand{color:#9cc3ea}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <img src="sharmatrack-logo-blue-on-white.png" alt="SHARMATRACK">
+  <div><div class="tb-name">SHARMATRACK</div><div class="tb-sub">Timed Construction</div></div>
+  <div class="sp"></div>
+  <button class="scheme-btn" id="schemeBtn" type="button">Dark</button>
+</div>
+<div class="wrap" id="view"></div>
+<script>
+(function(){
+  var root=document.documentElement;
+  function applyScheme(s){root.setAttribute("data-scheme",s);document.getElementById("schemeBtn").textContent=(s==="dark"?"Light":"Dark");}
+  var saved="light"; try{saved=localStorage.getItem("sk-scheme")||"light";}catch(e){}
+  applyScheme(saved==="dark"?"dark":"light");
+  document.getElementById("schemeBtn").addEventListener("click",function(){
+    var next=root.getAttribute("data-scheme")==="dark"?"light":"dark";
+    try{localStorage.setItem("sk-scheme",next);}catch(e){}
+    applyScheme(next);
+  });
+
+  var PHOTOS=[
+    {src:"seed-photos/emerald-apl6-pole-on-base.jpg?v=10",cap:"APL6 · Pole on its base — base wiring in progress",d:"Wed, Dec 9, 2026 · 9:50 AM"},
+    {src:"seed-photos/emerald-apl6-base-wiring-closeup.jpg?v=10",cap:"APL6 · Pole base wiring — conductors capped with blue wire nuts, pull string in",d:"Wed, Dec 9, 2026 · 9:50 AM"},
+    {src:"seed-photos/emerald-apl6-handhole.jpg?v=10",cap:"APL6 · Hand-hole — wiring tucked in, cover strap in place",d:"Wed, Dec 9, 2026 · 9:52 AM"}
+  ];
+  var POLES=[]; for(var i=3;i<=16;i++) POLES.push("APL"+i);
+  var KEY="emerald-poles-v1";
+  function loadDone(){ try{return JSON.parse(localStorage.getItem(KEY)||"[]");}catch(e){return [];} }
+  function saveDone(a){ try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){} }
+
+  function jobsView(){
+    return '<h1>Jobs</h1><div class="city">Timed Construction</div>'
+    +'<a class="card jobcard" href="#/emerald-dunes/"><div class="a">7415 Emerald Dunes Drive</div>'
+    +'<div class="b">Emerald Dunes · Orlando, FL 32822</div>'
+    +'<div class="c">Trade: Electrical · Disconnect 14 light poles — APL3 through APL16</div>'
+    +'<div class="c">Photos on File: 3 · Crew on site Wed Dec 9, 2026</div></a>'
+    +'<div class="foot"><div class="brand">SHARMATRACK</div>Developed by Sanjay Sharma</div>';
+  }
+
+  function jobView(){
+    var facts=[
+      ["Builder / GC","Timed Construction"],
+      ["Site / Owner","LBA Realty"],
+      ["Trade","Electrical"],
+      ["Scope","Disconnect 14 light poles — APL3 through APL16, behind 7415 Emerald Dunes Drive"],
+      ["Status","Crew on site Wed Dec 9, 2026 · APL6 photographed"],
+      ["Photos on File","3"]
+    ];
+    var f=facts.map(function(r){return '<div class="row"><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>';}).join("");
+    var poles=POLES.map(function(p){
+      var note=(p==="APL6")?'<span class="note">3 photos filed Dec 9</span>':'';
+      return '<button type="button" class="pole" data-pole="'+p+'"><span class="box"></span><span><span class="pl">'+p+'</span>'+note+'</span></button>';
+    }).join("");
+    var photos=PHOTOS.map(function(p){
+      return '<figure><img src="'+p.src+'" alt="'+p.cap+'"><figcaption>'+p.cap+'<span class="d">'+p.d+'</span></figcaption></figure>';
+    }).join("");
+    return '<a class="backlink" href="#/">&#8592; Jobs</a>'
+    +'<div class="hero-logos"><img class="co" src="logo.png" alt="Sharma Electric &amp; HVAC"><img class="st" src="sharmatrack-logo-blue-on-white.png" alt="SHARMATRACK"></div>'
+    +'<h1>7415 Emerald Dunes Drive</h1><div class="city">Orlando, FL 32822</div>'
+    +'<div class="card"><dl class="hp-facts">'+f+'</dl></div>'
+    +'<h2>Pole Disconnect Checklist</h2><div class="count" id="poleCount"></div><div class="pole-grid" id="poleGrid">'+poles+'</div>'
+    +'<div class="count">Checks save on this device. APL6 is photographed — no pole is marked done by the photos alone.</div>'
+    +'<h2>Photos — APL6</h2><div class="photos">'+photos+'</div>'
+    +'<h2>Reference Map</h2><div class="refmap"><img src="seed-photos/emerald-reference-map.jpg?v=10" alt="Reference map — light poles to disconnect, APL3 through APL16">'
+    +'<div class="count">Light poles to disconnect — APL3 through APL16, behind 7415 Emerald Dunes Drive. Riverside Electric South Florida audit sheet, Sep 11, 2024.</div></div>'
+    +'<div class="foot"><div class="brand">SHARMATRACK</div>Developed by Sanjay Sharma</div>';
+  }
+
+  function bindPoles(){
+    var grid=document.getElementById("poleGrid"); if(!grid) return;
+    var done=loadDone();
+    function render(){
+      var n=0;
+      grid.querySelectorAll(".pole").forEach(function(b){
+        var on=done.indexOf(b.getAttribute("data-pole"))>=0;
+        if(on)n++;
+        b.classList.toggle("done",on);
+        b.querySelector(".box").textContent=on?"\u2713":"";
+      });
+      document.getElementById("poleCount").textContent=n+" of 14 poles done";
+    }
+    grid.addEventListener("click",function(ev){
+      var b=ev.target.closest(".pole"); if(!b) return;
+      var p=b.getAttribute("data-pole"), i=done.indexOf(p);
+      if(i>=0) done.splice(i,1); else done.push(p);
+      saveDone(done); render();
+    });
+    render();
+  }
+
+  function route(){
+    var h=location.hash||"#/";
+    var v=document.getElementById("view");
+    if(h.indexOf("emerald-dunes")>=0){ v.innerHTML=jobView(); bindPoles(); }
+    else { v.innerHTML=jobsView(); }
+    window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",route);
+  route();
+})();
+</script>
+</body>
+</html>
