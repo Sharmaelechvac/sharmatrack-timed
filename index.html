@@ -85,6 +85,11 @@ html[data-scheme="dark"] .foot .brand{color:#9cc3ea}
     {src:"seed-photos/emerald-apl6-base-wiring-closeup.jpg?v=10",cap:"APL6 · Pole base wiring — conductors capped with blue wire nuts, pull string in",d:"Wed, Dec 9, 2026 · 9:50 AM"},
     {src:"seed-photos/emerald-apl6-handhole.jpg?v=10",cap:"APL6 · Hand-hole — wiring tucked in, cover strap in place",d:"Wed, Dec 9, 2026 · 9:52 AM"}
   ];
+  var RECONNECT=[
+    {src:"seed-photos/emerald-reconnect-lot-poles-lit.jpg?v=10",cap:"Reconnection · Two parking-lot poles lit — night after reconnection",d:"Thu, Dec 17, 2026 · 6:23 PM"},
+    {src:"seed-photos/emerald-reconnect-gamesa-pole-lit.jpg?v=10",cap:"Reconnection · Pole lit in front of the Gamesa building — night after reconnection",d:"Thu, Dec 17, 2026 · 6:24 PM"},
+    {src:"seed-photos/emerald-reconnect-pole-row-lit.jpg?v=10",cap:"Reconnection · Row of lot poles lit along the parking lot — night after reconnection",d:"Thu, Dec 17, 2026 · 6:25 PM"}
+  ];
   var POLES=[]; for(var i=3;i<=16;i++) POLES.push("APL"+i);
   var KEY="emerald-poles-v1";
   function loadDone(){ try{return JSON.parse(localStorage.getItem(KEY)||"[]");}catch(e){return [];} }
@@ -95,7 +100,7 @@ html[data-scheme="dark"] .foot .brand{color:#9cc3ea}
     +'<a class="card jobcard" href="#/emerald-dunes/"><div class="a">7415 Emerald Dunes Drive</div>'
     +'<div class="b">Emerald Dunes · Orlando, FL 32822</div>'
     +'<div class="c">Trade: Electrical · Disconnect 14 light poles — APL3 through APL16</div>'
-    +'<div class="c">Photos on File: 3 · Crew on site Wed Dec 9, 2026</div></a>'
+    +'<div class="c">Photos on File: 6 · Light pole reconnection done Thu Dec 17, 2026</div></a>'
     +'<div class="foot"><div class="brand">SHARMATRACK</div>Developed by Sanjay Sharma</div>';
   }
 
@@ -105,8 +110,8 @@ html[data-scheme="dark"] .foot .brand{color:#9cc3ea}
       ["Site / Owner","LBA Realty"],
       ["Trade","Electrical"],
       ["Scope","Disconnect 14 light poles — APL3 through APL16, behind 7415 Emerald Dunes Drive"],
-      ["Status","Crew on site Wed Dec 9, 2026 · APL6 photographed"],
-      ["Photos on File","3"]
+      ["Status","Light pole reconnection done Thu Dec 17, 2026"],
+      ["Photos on File","6"]
     ];
     var f=facts.map(function(r){return '<div class="row"><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>';}).join("");
     var poles=POLES.map(function(p){
@@ -116,6 +121,9 @@ html[data-scheme="dark"] .foot .brand{color:#9cc3ea}
     var photos=PHOTOS.map(function(p){
       return '<figure><img src="'+p.src+'" alt="'+p.cap+'"><figcaption>'+p.cap+'<span class="d">'+p.d+'</span></figcaption></figure>';
     }).join("");
+    var reconnect=RECONNECT.map(function(p){
+      return '<figure><img src="'+p.src+'" alt="'+p.cap+'"><figcaption>'+p.cap+'<span class="d">'+p.d+'</span></figcaption></figure>';
+    }).join("");
     return '<a class="backlink" href="#/">&#8592; Jobs</a>'
     +'<div class="hero-logos"><img class="co" src="logo.png" alt="Sharma Electric &amp; HVAC"><img class="st" src="sharmatrack-logo-blue-on-white.png" alt="SHARMATRACK"></div>'
     +'<h1>7415 Emerald Dunes Drive</h1><div class="city">Orlando, FL 32822</div>'
@@ -123,6 +131,7 @@ html[data-scheme="dark"] .foot .brand{color:#9cc3ea}
     +'<h2>Pole Disconnect Checklist</h2><div class="count" id="poleCount"></div><div class="pole-grid" id="poleGrid">'+poles+'</div>'
     +'<div class="count">Checks save on this device. APL6 is photographed — no pole is marked done by the photos alone.</div>'
     +'<h2>Photos — APL6</h2><div class="photos">'+photos+'</div>'
+    +'<h2>Reconnection — Thu Dec 17, 2026</h2><div class="photos">'+reconnect+'</div>'
     +'<h2>Reference Map</h2><div class="refmap"><img src="seed-photos/emerald-reference-map.jpg?v=10" alt="Reference map — light poles to disconnect, APL3 through APL16">'
     +'<div class="count">Light poles to disconnect — APL3 through APL16, behind 7415 Emerald Dunes Drive. Riverside Electric South Florida audit sheet, Sep 11, 2024.</div></div>'
     +'<div class="foot"><div class="brand">SHARMATRACK</div>Developed by Sanjay Sharma</div>';
